@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080D18">
+
+  <title>TT Esports Community | Free Fire Tournaments</title>
+
+  <meta name="description" content="TT Esports Community - Free Fire gaming tournaments, competitions and results.">
+
+  <link rel="icon" href="assets/tt-logo.jpg">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <!-- =========================
+       HEADER
+  ========================== -->
+
+  <header class="site-header">
+
+    <div class="container navbar">
+
+      <a href="index.html" class="brand">
+
+        <img
+          src="assets/tt-logo.jpg"
+          alt="TT Esports Community Logo"
+          class="brand-logo"
+        >
+
+        <div class="brand-text">
+          <h2>TT ESPORTS</h2>
+          <span>COMMUNITY</span>
+        </div>
+
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle Navigation"
+      >
+        ☰
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+
+        <a href="index.html" class="active">Home</a>
+
+        <a href="tournaments.html">Tournaments</a>
+
+        <a href="my-tournaments.html">My Tournaments</a>
+
+        <a href="results.html">Results</a>
+
+        <a href="notices.html">Notices</a>
+
+        <a href="about.html">About</a>
+
+        <a href="contact.html">Contact</a>
+
+        <a href="login.html" class="login-btn">
+          Login / Sign Up
+        </a>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+
+  <!-- =========================
+       HERO BANNER
+  ========================== -->
+
+  <main>
+
+    <section class="hero-section">
+
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-content">
+
+        <span class="hero-tag">
+          OFFICIAL FREE FIRE TOURNAMENT PLATFORM
+        </span>
+
+        <h1>
+          WELCOME TO
+          <span>TT ESPORTS</span>
+          COMMUNITY
+        </h1>
+
+        <p>
+          Compete with the best.
+          Show your skills.
+          Become a champion.
+        </p>
+
+        <div class="hero-buttons">
+
+          <a href="tournaments.html" class="btn btn-primary">
+            Explore Tournaments
+          </a>
+
+          <a href="about.html" class="btn btn-outline">
+            About Us
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         NOTICE SECTION
+    ========================== -->
+
+    <section class="section notice-section">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div>
+            <span class="section-subtitle">LATEST UPDATES</span>
+            <h2>Important Notices</h2>
+          </div>
+
+          <a href="notices.html" class="view-all">
+            View All →
+          </a>
+
+        </div>
+
+        <div id="homeNoticeList" class="notice-list">
+
+          <p class="loading-text">
+            Loading latest notices...
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         FEATURED TOURNAMENTS
+    ========================== -->
+
+    <section class="section tournament-section">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div>
+            <span class="section-subtitle">JOIN THE BATTLE</span>
+            <h2>Featured Tournaments</h2>
+          </div>
+
+          <a href="tournaments.html" class="view-all">
+            View All →
+          </a>
+
+        </div>
+
+        <div
+          class="tournament-grid"
+          id="homeFeaturedTournaments"
+        >
+
+          <p class="loading-text">
+            Loading tournaments...
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         UPCOMING TOURNAMENTS
+    ========================== -->
+
+    <section class="section upcoming-section">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div>
+            <span class="section-subtitle">GET READY</span>
+            <h2>Upcoming Tournaments</h2>
+          </div>
+
+          <a href="tournaments.html" class="view-all">
+            View All →
+          </a>
+
+        </div>
+
+        <div
+          class="tournament-grid"
+          id="homeUpcomingTournaments"
+        >
+
+          <p class="loading-text">
+            Loading upcoming tournaments...
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         LIVE TOURNAMENTS
+    ========================== -->
+
+    <section class="section live-section">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div>
+            <span class="section-subtitle">LIVE ACTION</span>
+            <h2>Live Tournaments</h2>
+          </div>
+
+        </div>
+
+        <div
+          class="tournament-grid"
+          id="homeLiveTournaments"
+        >
+
+          <p class="loading-text">
+            Loading live tournaments...
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         LATEST RESULTS
+    ========================== -->
+
+    <section class="section results-section">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <div>
+            <span class="section-subtitle">HALL OF FAME</span>
+            <h2>Latest Results</h2>
+          </div>
+
+          <a href="results.html" class="view-all">
+            View All →
+          </a>
+
+        </div>
+
+        <div
+          class="results-grid"
+          id="homeLatestResults"
+        >
+
+          <p class="loading-text">
+            Loading tournament results...
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         STATISTICS
+    ========================== -->
+
+    <section class="section statistics-section">
+
+      <div class="container">
+
+        <div class="section-heading center-heading">
+
+          <span class="section-subtitle">
+            OUR COMMUNITY
+          </span>
+
+          <h2>Platform Statistics</h2>
+
+        </div>
+
+        <div class="statistics-grid">
+
+          <div class="stat-card">
+
+            <span id="totalTournaments">0</span>
+
+            <p>Total Tournaments</p>
+
+          </div>
+
+          <div class="stat-card">
+
+            <span id="totalRegistrations">0</span>
+
+            <p>Total Registrations</p>
+
+          </div>
+
+          <div class="stat-card">
+
+            <span id="completedTournaments">0</span>
+
+            <p>Completed Tournaments</p>
+
+          </div>
+
+          <div class="stat-card">
+
+            <span id="totalResults">0</span>
+
+            <p>Published Results</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         ABOUT SECTION
+    ========================== -->
+
+    <section class="section home-about-section">
+
+      <div class="container about-content">
+
+        <div class="about-text">
+
+          <span class="section-subtitle">
+            WHO WE ARE
+          </span>
+
+          <h2>
+            About TT Esports Community
+          </h2>
+
+          <p>
+            TT Esports Community is a Free Fire gaming
+            tournament platform where players can
+            participate in exciting competitions,
+            explore tournaments and follow match results.
+          </p>
+
+          <a href="about.html" class="btn btn-primary">
+            Learn More
+          </a>
+
+        </div>
+
+        <div class="about-logo">
+
+          <img
+            src="assets/tt-logo.jpg"
+            alt="TT Esports Logo"
+          >
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTACT SECTION
+    ========================== -->
+
+    <section class="section contact-section">
+
+      <div class="container contact-content">
+
+        <h2>Ready to Join the Battle?</h2>
+
+        <p>
+          Create your account and explore
+          the latest Free Fire tournaments.
+        </p>
+
+        <a href="login.html" class="btn btn-primary">
+          Join Our Community
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+
+  <footer class="site-footer">
+
+    <div class="container footer-content">
+
+      <div class="footer-brand">
+
+        <h2>TT ESPORTS COMMUNITY</h2>
+
+        <p>
+          Your Destination for Free Fire Tournaments.
+        </p>
+
+      </div>
+
+      <div class="footer-links">
+
+        <a href="index.html">Home</a>
+
+        <a href="tournaments.html">Tournaments</a>
+
+        <a href="results.html">Results</a>
+
+        <a href="notices.html">Notices</a>
+
+        <a href="contact.html">Contact</a>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        <p>
+          © <span id="currentYear"></span>
+          TT Esports Community.
+          All Rights Reserved.
+        </p>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================== -->
+
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="app.js"></script>
+
+</body>
+
+</html>
