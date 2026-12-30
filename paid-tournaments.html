@@ -8,7 +8,63 @@
   <title>Paid Tournaments | TT Esports Community</title>
   <meta name="description" content="Explore paid Free Fire tournaments hosted by TT Esports Community.">
 
+  <link rel="icon" type="image/webp" href="tt-logo.webp">
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .admin-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 19px;
+      border: 1px solid #e49a18;
+      border-radius: 11px;
+      color: #78350d !important;
+      background: linear-gradient(
+        135deg,
+        #ffe59a 0%,
+        #f8c44e 48%,
+        #efa02a 100%
+      );
+      box-shadow:
+        0 5px 0 #c77916,
+        0 9px 20px rgba(213, 126, 20, .24),
+        inset 0 1px 0 rgba(255, 255, 255, .7);
+      font-family: "Orbitron", sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .5px;
+      white-space: nowrap;
+      transition: .2s ease;
+    }
+
+    .admin-btn::before {
+      content: "◆";
+      color: #a94b0c;
+      font-size: 12px;
+    }
+
+    .admin-btn:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 7px 0 #c77916,
+        0 13px 25px rgba(213, 126, 20, .3);
+    }
+
+    .admin-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #c77916;
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu .admin-btn {
+        margin-top: 12px;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -17,11 +73,11 @@
     <div class="container navbar">
 
       <a href="index.html" class="brand">
-        <img src="assets/tt-logo.jpg" alt="TT Esports Community Logo" class="brand-logo">
+        <img src="tt-logo.webp" alt="TT Esports Community Logo" class="brand-logo">
         <span class="brand-text">TT ESPORTS COMMUNITY</span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
         ☰
       </button>
 
@@ -34,6 +90,10 @@
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
         <a href="login.html" class="nav-login">Login / Sign Up</a>
+
+        <a href="login.html?next=admin.html" class="admin-btn">
+          ADMIN PANEL
+        </a>
       </nav>
 
     </div>
@@ -132,6 +192,12 @@
     <div class="container footer-content">
 
       <div>
+        <img
+          src="tt-logo.webp"
+          alt="TT Esports Community Logo"
+          class="footer-logo"
+        >
+
         <h3>TT Esports Community</h3>
 
         <p>
@@ -157,6 +223,9 @@
     if (menuToggle && navMenu) {
       menuToggle.addEventListener("click", () => {
         navMenu.classList.toggle("active");
+
+        const isOpen = navMenu.classList.contains("active");
+        menuToggle.setAttribute("aria-expanded", isOpen);
       });
     }
   </script>
