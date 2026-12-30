@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+
+  <title>Registered Users | TT Esports Community</title>
+  <meta name="description" content="Manage registered TT Esports Community accounts.">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container header-content">
+
+      <a href="index.html" class="brand">
+        <img
+          src="assets/tt-logo.jpg"
+          alt="TT Esports Community Logo"
+          class="brand-logo"
+        >
+        <span class="brand-text">TT Esports Community</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation"
+      >
+        ☰
+      </button>
+
+      <nav class="navbar" id="navbar">
+        <ul class="nav-menu">
+          <li><a href="admin.html">Dashboard</a></li>
+          <li><a href="admin-tournaments.html">Tournaments</a></li>
+          <li><a href="admin-registrations.html">Registrations</a></li>
+          <li><a href="admin-results.html">Results</a></li>
+          <li><a href="admin-notices.html">Notices</a></li>
+          <li><a href="admin-banners.html">Banners</a></li>
+          <li><a href="admin-payments.html">Payments</a></li>
+          <li><a href="admin-settings.html">Settings</a></li>
+          <li><a href="admin-activity.html">Activity</a></li>
+          <li><a href="admin-users.html" class="active">Users</a></li>
+          <li><a href="index.html">Main Website</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-tag">ADMIN PANEL</span>
+
+          <h1>Registered Users</h1>
+
+          <p class="section-subtitle">
+            View accounts registered through Google Sign-In.
+          </p>
+        </div>
+
+        <!-- USER STATISTICS -->
+
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <h3 id="totalGoogleUsers">0</h3>
+            <p>Total Google Users</p>
+          </div>
+
+          <div class="stat-card">
+            <h3 id="activeGoogleUsers">0</h3>
+            <p>Active Accounts</p>
+          </div>
+
+          <div class="stat-card">
+            <h3 id="restrictedGoogleUsers">0</h3>
+            <p>Restricted Accounts</p>
+          </div>
+
+          <div class="stat-card">
+            <h3 id="todayGoogleUsers">0</h3>
+            <p>New Users Today</p>
+          </div>
+
+        </div>
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="admin-section">
+
+          <div class="section-heading">
+            <h2>All Registered Accounts</h2>
+
+            <p class="section-subtitle">
+              Search and review Google registered accounts.
+            </p>
+          </div>
+
+          <div class="admin-filter-bar">
+
+            <div class="form-group">
+              <label for="googleUserSearch">Search User</label>
+
+              <input
+                type="search"
+                id="googleUserSearch"
+                placeholder="Search name or Gmail..."
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="googleUserStatusFilter">Account Status</label>
+
+              <select id="googleUserStatusFilter">
+                <option value="all">All Accounts</option>
+                <option value="active">Active</option>
+                <option value="restricted">Restricted</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="googleUserSort">Sort Users</label>
+
+              <select id="googleUserSort">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="name">Name A-Z</option>
+              </select>
+            </div>
+
+          </div>
+
+          <!-- USER LIST -->
+
+          <div
+            id="googleUserList"
+            class="admin-list"
+          >
+
+            <div class="empty-state">
+              <h3>No User Records Found</h3>
+
+              <p>
+                Registered Google accounts will appear here
+                after Firebase integration.
+              </p>
+            </div>
+
+          </div>
+
+          <p
+            id="googleUserListStatus"
+            class="form-status"
+            aria-live="polite"
+          ></p>
+
+        </div>
+
+        <!-- USER DETAILS -->
+
+        <div
+          class="admin-section"
+          id="googleUserDetails"
+          hidden
+        >
+
+          <div class="section-heading">
+            <h2>User Account Details</h2>
+          </div>
+
+          <input
+            type="hidden"
+            id="selectedGoogleUserId"
+            value=""
+          >
+
+          <div class="details-grid">
+
+            <div class="detail-item">
+              <span>Google Account Name</span>
+              <strong id="detailGoogleUserName">-</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Email Address</span>
+              <strong id="detailGoogleUserEmail">-</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Firebase User ID</span>
+              <strong id="detailGoogleUserUid">-</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Account Provider</span>
+              <strong id="detailGoogleUserProvider">Google</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Registration Date</span>
+              <strong id="detailGoogleUserCreated">-</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Last Login</span>
+              <strong id="detailGoogleUserLastLogin">-</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Account Status</span>
+              <strong id="detailGoogleUserStatus">-</strong>
+            </div>
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="googleUserAdminNote">
+              Admin Note
+            </label>
+
+            <textarea
+              id="googleUserAdminNote"
+              rows="4"
+              maxlength="1000"
+              placeholder="Write an internal admin note..."
+            ></textarea>
+
+          </div>
+
+          <div class="form-actions">
+
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="saveGoogleUserNoteBtn"
+            >
+              Save Admin Note
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-outline"
+              id="restrictGoogleUserBtn"
+            >
+              Restrict Account
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-outline"
+              id="activateGoogleUserBtn"
+            >
+              Activate Account
+            </button>
+
+          </div>
+
+          <p
+            id="googleUserActionStatus"
+            class="form-status"
+            aria-live="polite"
+          ></p>
+
+        </div>
+
+        <!-- INFORMATION -->
+
+        <div class="admin-section">
+
+          <h2>Account Management Information</h2>
+
+          <ul>
+            <li>
+              Google Sign-In accounts will be identified through Firebase Authentication.
+            </li>
+
+            <li>
+              Both authorized administrators can review registered accounts.
+            </li>
+
+            <li>
+              Restricting an account must be enforced by secure backend
+              and Firestore rules, not just by changing its display status.
+            </li>
+
+            <li>
+              Account deletion, if ever required, must use a separate
+              protected process with confirmation.
+            </li>
+
+            <li>
+              Google passwords and private authentication credentials
+              will never be displayed or stored here.
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+
+      <p>
+        &copy; 2026 TT Esports Community. All Rights Reserved.
+      </p>
+
+      <a href="index.html">Back to Main Website</a>
+
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navbar = document.getElementById("navbar");
+
+    if (menuToggle && navbar) {
+      menuToggle.addEventListener("click", () => {
+        navbar.classList.toggle("active");
+      });
+    }
+  </script>
+
+</body>
+</html>
