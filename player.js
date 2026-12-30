@@ -1,14 +1,15 @@
 // ========================================
- // TT ESPORTS COMMUNITY
- // File: player.js
- // ========================================
+// TT ESPORTS COMMUNITY
+// File: player.js
+// Firebase SDK: 13.5.1
+// ========================================
 
 import { auth, db } from "./firebase.js";
 
 import {
   onAuthStateChanged,
   signOut
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
   collection,
@@ -17,7 +18,7 @@ import {
   where,
   doc,
   getDoc
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 // ========================================
 // COMMON HELPERS
