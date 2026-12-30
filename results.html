@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+
+  <title>Tournament Results | TT Esports Community</title>
+  <meta name="description" content="View official Free Fire tournament results and champions of TT Esports Community.">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container navbar">
+
+      <a href="index.html" class="brand">
+        <img src="assets/tt-logo.jpg" alt="TT Esports Community Logo" class="brand-logo">
+        <span class="brand-text">TT ESPORTS COMMUNITY</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+        ☰
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="tournaments.html">Tournaments</a>
+        <a href="my-tournaments.html">My Tournaments</a>
+        <a href="results.html" class="active">Results</a>
+        <a href="notices.html">Notices</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" class="nav-login">Login / Sign Up</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="section">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <h1>Tournament Results</h1>
+
+          <p class="section-subtitle">
+            Discover official tournament champions, runner-ups,
+            MVPs and match results.
+          </p>
+
+        </div>
+
+        <!-- RESULT SEARCH -->
+
+        <div class="tournament-filter-area">
+
+          <div class="search-box">
+
+            <input
+              type="search"
+              id="resultSearch"
+              placeholder="Search tournament results..."
+              aria-label="Search tournament results"
+            >
+
+          </div>
+
+        </div>
+
+        <!-- FEATURED CHAMPION -->
+
+        <div id="featuredResult">
+
+          <div class="empty-state">
+
+            <h3>Featured Tournament Result</h3>
+
+            <p>
+              Featured champion information will appear here
+              after an official result is published.
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- ALL RESULTS -->
+
+        <div class="section-heading">
+
+          <h2>All Tournament Results</h2>
+
+          <p class="section-subtitle">
+            Browse previously published tournament results.
+          </p>
+
+        </div>
+
+        <div
+          id="tournamentResultsList"
+          class="tournament-grid"
+        >
+
+          <div class="empty-state">
+
+            <h3>No Results Published Yet</h3>
+
+            <p>
+              Official tournament results will appear here
+              after they are published by the organizers.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+
+    <div class="container footer-content">
+
+      <div>
+
+        <h3>TT Esports Community</h3>
+
+        <p>
+          A Free Fire gaming community platform for tournaments,
+          competition and community activities.
+        </p>
+
+      </div>
+
+      <div>
+
+        <p>
+          &copy; 2026 TT Esports Community. All Rights Reserved.
+        </p>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    if (menuToggle && navMenu) {
+      menuToggle.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+      });
+    }
+  </script>
+
+</body>
+</html>
