@@ -1,7 +1,8 @@
 // ========================================
 // TT ESPORTS COMMUNITY
 // File: app.js
-// Version: 1.0
+// Version: 1.1
+// Firebase SDK: 13.5.1
 // ========================================
 
 import { db } from "./firebase.js";
@@ -13,7 +14,7 @@ import {
   getDoc,
   query,
   orderBy
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 // ========================================
 // COMMON HELPERS
