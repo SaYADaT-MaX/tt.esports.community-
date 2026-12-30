@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+
+  <title>Manage Notices | TT Esports Community</title>
+  <meta name="description" content="Manage TT Esports Community notices.">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container header-content">
+
+      <a href="index.html" class="brand">
+        <img
+          src="assets/tt-logo.jpg"
+          alt="TT Esports Community Logo"
+          class="brand-logo"
+        >
+        <span class="brand-text">TT Esports Community</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation"
+      >
+        ☰
+      </button>
+
+      <nav class="navbar" id="navbar">
+        <ul class="nav-menu">
+          <li><a href="admin.html">Dashboard</a></li>
+          <li><a href="admin-tournaments.html">Tournaments</a></li>
+          <li><a href="admin-registrations.html">Registrations</a></li>
+          <li><a href="admin-results.html">Results</a></li>
+          <li><a href="admin-notices.html" class="active">Notices</a></li>
+          <li><a href="admin-banners.html">Banners</a></li>
+          <li><a href="index.html">Main Website</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-tag">ADMIN PANEL</span>
+          <h1>Notice Management</h1>
+          <p class="section-subtitle">
+            Create, update, publish and manage website notices.
+          </p>
+        </div>
+
+        <!-- NOTICE STATISTICS -->
+
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <h3 id="noticeTotalCount">0</h3>
+            <p>Total Notices</p>
+          </div>
+
+          <div class="stat-card">
+            <h3 id="noticePublishedCount">0</h3>
+            <p>Published</p>
+          </div>
+
+          <div class="stat-card">
+            <h3 id="noticeDraftCount">0</h3>
+            <p>Drafts</p>
+          </div>
+
+          <div class="stat-card">
+            <h3 id="noticePinnedCount">0</h3>
+            <p>Pinned Notices</p>
+          </div>
+
+        </div>
+
+        <!-- CREATE / EDIT NOTICE -->
+
+        <div class="admin-section">
+
+          <div class="section-heading">
+            <h2 id="noticeFormHeading">Create New Notice</h2>
+            <p class="section-subtitle">
+              Fill in the information below to create a notice.
+            </p>
+          </div>
+
+          <form id="adminNoticeForm">
+
+            <input
+              type="hidden"
+              id="noticeEditId"
+              value=""
+            >
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="noticeTitle">Notice Title *</label>
+                <input
+                  type="text"
+                  id="noticeTitle"
+                  placeholder="Enter notice title"
+                  maxlength="150"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="noticeCategory">Notice Category *</label>
+                <select id="noticeCategory" required>
+                  <option value="">Select Category</option>
+                  <option value="General">General</option>
+                  <option value="Tournament">Tournament</option>
+                  <option value="Registration">Registration</option>
+                  <option value="Result">Result</option>
+                  <option value="Update">Website Update</option>
+                  <option value="Important">Important</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="noticeStatus">Publication Status *</label>
+                <select id="noticeStatus" required>
+                  <option value="draft">Draft</option>
+                  <option value="published">Published</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="noticeDate">Notice Date *</label>
+                <input
+                  type="date"
+                  id="noticeDate"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="noticeImageURL">Notice Image URL (Optional)</label>
+                <input
+                  type="url"
+                  id="noticeImageURL"
+                  placeholder="https://example.com/image.jpg"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="noticePinned">Pin This Notice?</label>
+                <select id="noticePinned">
+                  <option value="false">No - Normal Notice</option>
+                  <option value="true">Yes - Pin Notice</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="noticeShortDescription">
+                  Short Description *
+                </label>
+                <textarea
+                  id="noticeShortDescription"
+                  rows="3"
+                  maxlength="300"
+                  placeholder="Write a short summary of this notice..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="noticeContent">Full Notice Content *</label>
+                <textarea
+                  id="noticeContent"
+                  rows="9"
+                  placeholder="Write the complete notice here..."
+                  required
+                ></textarea>
+              </div>
+
+            </div>
+
+            <div class="form-actions">
+
+              <button
+                type="submit"
+                class="btn btn-primary"
+                id="saveNoticeBtn"
+              >
+                Save Notice
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-outline"
+                id="cancelNoticeEditBtn"
+                hidden
+              >
+                Cancel Edit
+              </button>
+
+              <button
+                type="reset"
+                class="btn btn-outline"
+                id="resetNoticeFormBtn"
+              >
+                Reset Form
+              </button>
+
+            </div>
+
+            <p
+              id="noticeFormStatus"
+              class="form-status"
+              aria-live="polite"
+            ></p>
+
+          </form>
+
+        </div>
+
+        <!-- NOTICE LIST -->
+
+        <div class="admin-section">
+
+          <div class="section-heading">
+            <h2>All Notices</h2>
+            <p class="section-subtitle">
+              Search, filter and manage existing notices.
+            </p>
+          </div>
+
+          <div class="admin-filter-bar">
+
+            <div class="form-group">
+              <label for="noticeSearch">Search Notices</label>
+              <input
+                type="search"
+                id="noticeSearch"
+                placeholder="Search by title or content..."
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="noticeStatusFilter">Filter by Status</label>
+              <select id="noticeStatusFilter">
+                <option value="all">All Notices</option>
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="noticeCategoryFilter">Filter by Category</label>
+              <select id="noticeCategoryFilter">
+                <option value="all">All Categories</option>
+                <option value="General">General</option>
+                <option value="Tournament">Tournament</option>
+                <option value="Registration">Registration</option>
+                <option value="Result">Result</option>
+                <option value="Update">Website Update</option>
+                <option value="Important">Important</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div
+            id="adminNoticeList"
+            class="admin-list"
+          >
+
+            <div class="empty-state">
+              <h3>No Notices Found</h3>
+              <p>
+                Notices will appear here after they are added.
+              </p>
+            </div>
+
+          </div>
+
+          <p
+            id="noticeListStatus"
+            class="form-status"
+            aria-live="polite"
+          ></p>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>
+        &copy; 2026 TT Esports Community. All Rights Reserved.
+      </p>
+      <a href="index.html">Back to Main Website</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navbar = document.getElementById("navbar");
+
+    if (menuToggle && navbar) {
+      menuToggle.addEventListener("click", () => {
+        navbar.classList.toggle("active");
+      });
+    }
+  </script>
+
+</body>
+</html>
