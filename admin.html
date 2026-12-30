@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+
+  <title>Admin Dashboard | TT Esports Community</title>
+  <meta name="description" content="TT Esports Community administration dashboard.">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container navbar">
+
+      <a href="index.html" class="brand">
+        <img src="assets/tt-logo.jpg" alt="TT Esports Logo" class="brand-logo">
+        <span class="brand-text">TT Esports Community</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button">
+        ☰
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="tournaments.html">Tournaments</a>
+        <a href="notices.html">Notices</a>
+        <a href="results.html">Results</a>
+        <a href="admin.html" class="active">Admin Panel</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="section admin-section">
+      <div class="container">
+
+        <!-- ADMIN HEADER -->
+        <div class="admin-welcome">
+
+          <div>
+            <span class="section-tag">CONTROL CENTER</span>
+            <h1>Admin Dashboard</h1>
+            <p class="section-subtitle">
+              Manage TT Esports Community from one place.
+            </p>
+          </div>
+
+          <div class="admin-account-info">
+            <span class="admin-online-indicator"></span>
+            <span id="adminName">Checking Admin...</span>
+          </div>
+
+        </div>
+
+        <!-- ACCESS STATUS -->
+        <div class="admin-access-card" id="adminAccessStatus">
+
+          <h3>Admin Access</h3>
+
+          <p id="adminAccessMessage" aria-live="polite">
+            Verifying your administrator permissions...
+          </p>
+
+        </div>
+
+        <!-- DASHBOARD STATISTICS -->
+        <div class="admin-stats-grid">
+
+          <div class="admin-stat-card">
+            <span class="admin-stat-label">Total Tournaments</span>
+            <h2 id="adminTotalTournaments">0</h2>
+            <p>All tournaments</p>
+          </div>
+
+          <div class="admin-stat-card">
+            <span class="admin-stat-label">Total Registrations</span>
+            <h2 id="adminTotalRegistrations">0</h2>
+            <p>All player registrations</p>
+          </div>
+
+          <div class="admin-stat-card">
+            <span class="admin-stat-label">Pending Registrations</span>
+            <h2 id="adminPendingRegistrations">0</h2>
+            <p>Waiting for review</p>
+          </div>
+
+          <div class="admin-stat-card">
+            <span class="admin-stat-label">Pending Payments</span>
+            <h2 id="adminPendingPayments">0</h2>
+            <p>Waiting for verification</p>
+          </div>
+
+          <div class="admin-stat-card">
+            <span class="admin-stat-label">Published Results</span>
+            <h2 id="adminPublishedResults">0</h2>
+            <p>Official results</p>
+          </div>
+
+          <div class="admin-stat-card">
+            <span class="admin-stat-label">Total Notices</span>
+            <h2 id="adminTotalNotices">0</h2>
+            <p>Published and saved notices</p>
+          </div>
+
+        </div>
+
+        <!-- MANAGEMENT MENU -->
+        <div class="admin-content-section">
+
+          <div class="section-heading">
+            <h2>Management Center</h2>
+            <p class="section-subtitle">
+              Select a section to manage your website.
+            </p>
+          </div>
+
+          <div class="admin-menu-grid">
+
+            <a href="admin-tournaments.html" class="admin-menu-card">
+              <span class="admin-menu-icon">T</span>
+              <h3>Tournament Management</h3>
+              <p>Create, edit, update and delete tournaments.</p>
+              <span class="admin-menu-link">Manage →</span>
+            </a>
+
+            <a href="admin-registrations.html" class="admin-menu-card">
+              <span class="admin-menu-icon">R</span>
+              <h3>Registration Management</h3>
+              <p>Review, approve, reject and delete registrations.</p>
+              <span class="admin-menu-link">Manage →</span>
+            </a>
+
+            <a href="admin-results.html" class="admin-menu-card">
+              <span class="admin-menu-icon">W</span>
+              <h3>Results Management</h3>
+              <p>Publish tournament results and manage records.</p>
+              <span class="admin-menu-link">Manage →</span>
+            </a>
+
+            <a href="admin-notices.html" class="admin-menu-card">
+              <span class="admin-menu-icon">N</span>
+              <h3>Notice Management</h3>
+              <p>Create, edit, pin and delete notices.</p>
+              <span class="admin-menu-link">Manage →</span>
+            </a>
+
+            <a href="admin-banners.html" class="admin-menu-card">
+              <span class="admin-menu-icon">B</span>
+              <h3>Banner Management</h3>
+              <p>Manage homepage banners and announcements.</p>
+              <span class="admin-menu-link">Manage →</span>
+            </a>
+
+            <a href="admin-payments.html" class="admin-menu-card">
+              <span class="admin-menu-icon">P</span>
+              <h3>Payment Verification</h3>
+              <p>Review submitted references and verification status.</p>
+              <span class="admin-menu-link">Review →</span>
+            </a>
+
+            <a href="admin-settings.html" class="admin-menu-card">
+              <span class="admin-menu-icon">S</span>
+              <h3>Website Settings</h3>
+              <p>Manage website information and configurations.</p>
+              <span class="admin-menu-link">Settings →</span>
+            </a>
+
+            <a href="admin-activity.html" class="admin-menu-card">
+              <span class="admin-menu-icon">A</span>
+              <h3>Activity History</h3>
+              <p>View important administrator actions and history.</p>
+              <span class="admin-menu-link">View History →</span>
+            </a>
+
+          </div>
+
+        </div>
+
+        <!-- RECENT ACTIVITY -->
+        <div class="admin-content-section">
+
+          <div class="section-heading">
+            <h2>Recent Admin Activity</h2>
+            <p class="section-subtitle">
+              Latest management activities.
+            </p>
+          </div>
+
+          <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+              <thead>
+                <tr>
+                  <th>Activity</th>
+                  <th>Administrator</th>
+                  <th>Date</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+
+              <tbody id="adminRecentActivity">
+
+                <tr>
+                  <td colspan="4" class="empty-state">
+                    No activity records available.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="admin-view-all">
+            <a href="admin-activity.html" class="btn btn-outline">
+              View All Activities
+            </a>
+          </div>
+
+        </div>
+
+        <!-- ADMIN FOOTER ACTIONS -->
+        <div class="admin-bottom-actions">
+
+          <a href="index.html" class="btn btn-outline">
+            View Website
+          </a>
+
+          <button
+            type="button"
+            class="btn btn-outline"
+            id="adminLogoutBtn"
+          >
+            Admin Logout
+          </button>
+
+        </div>
+
+        <p
+          id="adminDashboardStatus"
+          class="form-status"
+          aria-live="polite"
+        >
+          Dashboard information will load after Firebase integration.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+
+      <p>
+        © 2026 TT Esports Community. All Rights Reserved.
+      </p>
+
+      <p>
+        TT Esports Community — Administration Panel
+      </p>
+
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    if (menuToggle && navMenu) {
+      menuToggle.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+      });
+    }
+  </script>
+
+</body>
+</html>
