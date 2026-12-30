@@ -1,0 +1,1629 @@
+/* =========================================================
+   TT ESPORTS COMMUNITY
+   Main Website Stylesheet
+   Theme: Black + Blue + White
+   Responsive: Desktop / Tablet / Mobile
+========================================================= */
+
+/* -------------------------
+   1. ROOT VARIABLES
+------------------------- */
+
+:root {
+  --bg: #080b12;
+  --bg-secondary: #0d1422;
+  --surface: #111b2d;
+  --surface-light: #17243a;
+
+  --primary: #1677ff;
+  --primary-dark: #0755c9;
+  --primary-light: #4c9aff;
+
+  --white: #ffffff;
+  --text: #e8edf7;
+  --muted: #9ba9bd;
+
+  --border: rgba(255, 255, 255, 0.10);
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  --radius: 14px;
+  --radius-small: 9px;
+
+  --shadow: 0 12px 35px rgba(0, 0, 0, 0.28);
+  --transition: 0.25s ease;
+
+  --container: 1200px;
+}
+
+/* -------------------------
+   2. RESET
+------------------------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button,
+input,
+select,
+textarea {
+  font-size: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+ul,
+ol {
+  padding-left: 22px;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--white);
+}
+
+/* -------------------------
+   3. COMMON LAYOUT
+------------------------- */
+
+.container {
+  width: min(var(--container), calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.section {
+  padding: 75px 0;
+}
+
+.section-heading {
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  color: var(--white);
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.section-tag {
+  display: inline-block;
+  color: var(--primary-light);
+  background: rgba(22, 119, 255, 0.12);
+  border: 1px solid rgba(22, 119, 255, 0.25);
+  border-radius: 30px;
+  padding: 5px 13px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.muted-text {
+  color: var(--muted);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* -------------------------
+   4. HEADER & NAVIGATION
+------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(8, 11, 18, 0.96);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(15px);
+}
+
+.navbar {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  color: var(--white);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.nav-menu a {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: var(--white);
+  background: rgba(22, 119, 255, 0.16);
+}
+
+.menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  color: var(--white);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 23px;
+}
+
+/* -------------------------
+   5. BUTTONS
+------------------------- */
+
+.btn {
+  min-height: 43px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 19px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  color: var(--white);
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  color: var(--white);
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.btn-outline:hover {
+  color: var(--white);
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-danger {
+  color: var(--white);
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.btn-success {
+  color: var(--white);
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.btn-warning {
+  color: #111827;
+  background: var(--warning);
+  border-color: var(--warning);
+}
+
+.btn-small {
+  min-height: 34px;
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+button.btn {
+  font-family: inherit;
+}
+
+/* -------------------------
+   6. HOME PAGE
+------------------------- */
+
+.hero {
+  position: relative;
+  padding: 110px 0;
+  background:
+    radial-gradient(
+      circle at 80% 30%,
+      rgba(22, 119, 255, 0.20),
+      transparent 35%
+    ),
+    linear-gradient(135deg, #080b12, #0c1930);
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 780px;
+}
+
+.hero h1 {
+  color: var(--white);
+  font-size: clamp(38px, 6vw, 65px);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: var(--primary-light);
+}
+
+.hero p {
+  max-width: 650px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-image {
+  width: 100%;
+  max-height: 450px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.stats-grid,
+.home-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.stat-card {
+  padding: 25px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.stat-card h3 {
+  color: var(--primary-light);
+  font-size: 30px;
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* -------------------------
+   7. GENERAL CARDS
+------------------------- */
+
+.card,
+.content-card,
+.tournament-card,
+.result-card,
+.notice-card,
+.player-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  transition: var(--transition);
+}
+
+.card:hover,
+.content-card:hover,
+.tournament-card:hover,
+.result-card:hover,
+.notice-card:hover,
+.player-card:hover {
+  border-color: rgba(22, 119, 255, 0.5);
+  transform: translateY(-3px);
+}
+
+.card h3,
+.content-card h3,
+.tournament-card h3 {
+  color: var(--white);
+  margin-bottom: 9px;
+}
+
+.card p,
+.content-card p,
+.tournament-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* -------------------------
+   8. TOURNAMENT PAGES
+------------------------- */
+
+.tournament-category-grid,
+.tournament-grid,
+.tournaments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.tournament-category-card {
+  position: relative;
+  padding: 30px;
+  background: linear-gradient(145deg, #12233d, #0d1422);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.tournament-category-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-4px);
+}
+
+.category-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  background: rgba(22, 119, 255, 0.18);
+  border-radius: 13px;
+  font-size: 23px;
+  font-weight: 800;
+  margin-bottom: 17px;
+}
+
+.tournament-category-card h3 {
+  color: var(--white);
+  font-size: 22px;
+  margin-bottom: 9px;
+}
+
+.tournament-category-card p {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.tournament-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tournament-card img,
+.tournament-banner {
+  width: 100%;
+  max-height: 210px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.tournament-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tournament-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.filter-buttons,
+.admin-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.filter-buttons button {
+  padding: 8px 15px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.filter-buttons button:hover,
+.filter-buttons button.active {
+  color: var(--white);
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+/* -------------------------
+   9. RESULTS & NOTICES
+------------------------- */
+
+.result-card,
+.notice-card {
+  margin-bottom: 16px;
+}
+
+.result-card h3,
+.notice-card h3 {
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.result-card img,
+.notice-card img {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.notice-date,
+.result-date {
+  display: block;
+  color: var(--primary-light);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.notice-pinned {
+  border-color: var(--warning);
+}
+
+.featured-result {
+  padding: 25px;
+  background: linear-gradient(145deg, #102748, #111b2d);
+  border: 1px solid rgba(22, 119, 255, 0.3);
+  border-radius: var(--radius);
+  margin-bottom: 25px;
+}
+
+/* -------------------------
+   10. ABOUT PAGE
+------------------------- */
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.about-main {
+  color: var(--text);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+
+.about-card {
+  padding: 23px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.about-card h3 {
+  color: var(--white);
+  margin-bottom: 9px;
+}
+
+.about-card p {
+  color: var(--muted);
+}
+
+/* -------------------------
+   11. CONTACT PAGE
+------------------------- */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.contact-card {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.contact-card h3 {
+  color: var(--white);
+  margin-bottom: 9px;
+}
+
+.contact-card p {
+  color: var(--muted);
+}
+
+.contact-placeholder {
+  color: var(--warning);
+  font-size: 12px;
+}
+
+.contact-form-wrapper {
+  max-width: 750px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-top: 30px;
+}
+
+/* -------------------------
+   12. FORMS & INPUTS
+------------------------- */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.form-group label {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 43px;
+  padding: 11px 13px;
+  color: var(--white);
+  background: #0b1321;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  outline: none;
+  transition: var(--transition);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #718096;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.12);
+}
+
+select option {
+  color: var(--white);
+  background: #0d1422;
+}
+
+textarea {
+  min-height: 115px;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 20px;
+}
+
+.form-status {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 17px;
+  overflow-wrap: anywhere;
+}
+
+.form-status.success {
+  color: var(--success);
+}
+
+.form-status.error {
+  color: var(--danger);
+}
+
+.form-status.warning {
+  color: var(--warning);
+}
+
+/* -------------------------
+   13. LOGIN & SIGNUP
+------------------------- */
+
+.auth-section {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+}
+
+.auth-card {
+  width: min(100%, 470px);
+  padding: 35px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.auth-card h1 {
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.auth-card p {
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+.google-login-btn {
+  width: 100%;
+  min-height: 48px;
+  color: #172033;
+  background: var(--white);
+  border: none;
+  border-radius: 9px;
+  font-weight: 800;
+}
+
+.google-login-btn:hover {
+  background: #e6edf8;
+}
+
+/* -------------------------
+   14. PLAYER DASHBOARD
+------------------------- */
+
+.dashboard-profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 25px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 25px;
+}
+
+.dashboard-avatar,
+.profile-preview {
+  width: 85px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: var(--surface-light);
+  border: 2px solid var(--primary);
+}
+
+.dashboard-profile h2 {
+  color: var(--white);
+}
+
+.dashboard-profile p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* -------------------------
+   15. PROFILE PAGE
+------------------------- */
+
+.profile-preview-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.profile-preview {
+  width: 105px;
+  height: 105px;
+}
+
+.profile-section {
+  padding: 25px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 22px;
+}
+
+/* -------------------------
+   16. ADMIN DASHBOARD
+------------------------- */
+
+.admin-section {
+  min-height: 75vh;
+}
+
+.admin-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.admin-welcome h1 {
+  color: var(--white);
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+.admin-account-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  color: var(--white);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-online-indicator {
+  width: 9px;
+  height: 9px;
+  background: var(--success);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+}
+
+.admin-access-card {
+  padding: 20px 23px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  margin-bottom: 27px;
+}
+
+.admin-access-card h3 {
+  color: var(--white);
+  margin-bottom: 5px;
+}
+
+.admin-access-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 40px;
+}
+
+.admin-stat-card {
+  min-width: 0;
+  padding: 23px;
+  background: linear-gradient(145deg, #111e32, #0d1422);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.admin-stat-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-3px);
+}
+
+.admin-stat-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-stat-card h2 {
+  color: var(--primary-light);
+  font-size: 32px;
+  line-height: 1.3;
+  margin: 8px 0;
+}
+
+.admin-stat-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.admin-content-section {
+  margin-bottom: 45px;
+}
+
+.admin-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-menu-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 23px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.admin-menu-card:hover {
+  background: var(--surface-light);
+  border-color: var(--primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.admin-menu-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  background: var(--primary);
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.admin-menu-card h3 {
+  color: var(--white);
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.admin-menu-card p {
+  flex: 1;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.admin-menu-link {
+  color: var(--primary-light);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.admin-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 15px 17px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.admin-table th {
+  color: var(--primary-light);
+  background: rgba(22, 119, 255, 0.08);
+  font-weight: 800;
+}
+
+.admin-table td {
+  color: var(--text);
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table tr:hover td {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.admin-view-all {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.admin-bottom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 25px;
+  border-top: 1px solid var(--border);
+}
+
+/* -------------------------
+   17. ADMIN MANAGEMENT PAGES
+------------------------- */
+
+.admin-form-card,
+.admin-list-card,
+.admin-details-card {
+  padding: 25px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 25px;
+}
+
+.admin-form-card h2,
+.admin-list-card h2,
+.admin-details-card h2 {
+  color: var(--white);
+  margin-bottom: 18px;
+}
+
+.admin-filter-bar input,
+.admin-filter-bar select {
+  width: auto;
+  min-width: 160px;
+  flex: 1;
+}
+
+.admin-list {
+  display: grid;
+  gap: 13px;
+}
+
+.admin-list-item {
+  padding: 17px;
+  background: #0d1727;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.admin-list-item h3 {
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.admin-list-item p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.admin-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.admin-details-card {
+  border-color: rgba(22, 119, 255, 0.35);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.detail-item {
+  min-width: 0;
+  padding: 13px;
+  background: #0c1524;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.detail-item strong {
+  display: block;
+  color: var(--primary-light);
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.detail-item span,
+.detail-item p {
+  color: var(--text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.empty-state {
+  padding: 25px !important;
+  color: var(--muted) !important;
+  text-align: center !important;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* -------------------------
+   18. REGISTERED USERS PAGE
+------------------------- */
+
+.google-user-card,
+.registered-user-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 19px;
+  background: #0d1727;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  margin-bottom: 13px;
+  transition: var(--transition);
+}
+
+.google-user-card:hover,
+.registered-user-card:hover {
+  border-color: var(--primary);
+}
+
+.google-user-info,
+.registered-user-info {
+  min-width: 0;
+}
+
+.google-user-info h3,
+.registered-user-info h3 {
+  color: var(--white);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.google-user-info p,
+.registered-user-info p {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.google-user-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.user-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.user-status.active {
+  color: var(--success);
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.user-status.restricted {
+  color: var(--danger);
+  background: rgba(239, 68, 68, 0.12);
+}
+
+/* -------------------------
+   19. PAYMENT STATUS
+------------------------- */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.status-pending {
+  color: var(--warning);
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.status-approved,
+.status-successful {
+  color: var(--success);
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.status-rejected,
+.status-cancelled {
+  color: var(--danger);
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.status-live {
+  color: #ff7777;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.status-completed {
+  color: var(--primary-light);
+  background: rgba(22, 119, 255, 0.12);
+}
+
+/* -------------------------
+   20. BANNERS
+------------------------- */
+
+.banner-image-preview {
+  width: 100%;
+  max-width: 500px;
+  min-height: 100px;
+  max-height: 260px;
+  object-fit: contain;
+  background: #0b1321;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+/* -------------------------
+   21. ADMIN SMALL ELEMENTS
+------------------------- */
+
+.admin-section .section-heading {
+  margin-bottom: 22px;
+}
+
+.admin-section .section-heading h2 {
+  font-size: 25px;
+}
+
+.admin-search {
+  max-width: 350px;
+}
+
+.admin-empty-message {
+  padding: 25px;
+  color: var(--muted);
+  text-align: center;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 22px 0;
+}
+
+/* -------------------------
+   22. FOOTER
+------------------------- */
+
+.site-footer {
+  padding: 27px 0;
+  background: #05070c;
+  border-top: 1px solid var(--border);
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-content p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* -------------------------
+   23. RESPONSIVE TABLET
+------------------------- */
+
+@media (max-width: 1050px) {
+
+  .navbar {
+    gap: 12px;
+  }
+
+  .brand-text {
+    font-size: 14px;
+  }
+
+  .nav-menu a {
+    padding: 9px;
+    font-size: 12px;
+  }
+
+  .admin-menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-grid,
+  .home-stats-grid,
+  .dashboard-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* -------------------------
+   24. RESPONSIVE MOBILE
+------------------------- */
+
+@media (max-width: 760px) {
+
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .navbar {
+    min-height: 68px;
+  }
+
+  .brand-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .brand-text {
+    font-size: 14px;
+    max-width: 175px;
+  }
+
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 13px 18px 18px;
+    background: #080d18;
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .nav-menu a {
+    width: 100%;
+    padding: 12px;
+    font-size: 13px;
+  }
+
+  .hero {
+    padding: 75px 0;
+  }
+
+  .hero h1 {
+    font-size: 39px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .tournament-category-grid,
+  .tournament-grid,
+  .tournaments-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .admin-stat-card {
+    padding: 15px;
+  }
+
+  .admin-stat-card h2 {
+    font-size: 26px;
+  }
+
+  .admin-stat-card p {
+    font-size: 11px;
+  }
+
+  .admin-welcome {
+    align-items: flex-start;
+  }
+
+  .admin-account-info {
+    font-size: 12px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-content,
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid,
+  .home-stats-grid,
+  .dashboard-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-profile {
+    align-items: flex-start;
+  }
+
+  .admin-form-card,
+  .admin-list-card,
+  .admin-details-card {
+    padding: 17px;
+  }
+
+  .admin-filter-bar {
+    align-items: stretch;
+  }
+
+  .admin-filter-bar input,
+  .admin-filter-bar select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .google-user-card,
+  .registered-user-card {
+    grid-template-columns: 1fr;
+  }
+
+  .google-user-actions {
+    width: 100%;
+  }
+
+  .admin-bottom-actions {
+    flex-direction: column;
+  }
+
+  .admin-bottom-actions .btn {
+    width: 100%;
+  }
+
+  .auth-card {
+    padding: 25px 18px;
+  }
+
+  .contact-form-wrapper {
+    padding: 19px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* -------------------------
+   25. SMALL MOBILE
+------------------------- */
+
+@media (max-width: 400px) {
+
+  .container {
+    width: calc(100% - 22px);
+  }
+
+  .brand-text {
+    max-width: 145px;
+    font-size: 12px;
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid,
+  .home-stats-grid,
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-stat-card {
+    padding: 18px;
+  }
+
+  .admin-menu-card {
+    padding: 19px;
+  }
+
+  .btn {
+    padding: 10px 14px;
+  }
+}
+
+/* -------------------------
+   26. ACCESSIBILITY
+------------------------- */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
