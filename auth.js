@@ -1,13 +1,14 @@
-// ========================================
-// TT ESPORTS COMMUNITY
-// File: auth.js
-// ========================================
+/* ========================================
+   TT ESPORTS COMMUNITY
+   File: auth.js
+   Firebase SDK: 13.5.1
+======================================== */
 
 import {
   signInWithPopup,
   signOut,
   onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
   auth,
