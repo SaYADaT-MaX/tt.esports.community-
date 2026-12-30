@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+
+  <title>Player Dashboard | TT Esports Community</title>
+  <meta name="description" content="Manage your TT Esports Community player account and tournaments.">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container navbar">
+
+      <a href="index.html" class="brand">
+        <img src="assets/tt-logo.jpg" alt="TT Esports Logo" class="brand-logo">
+        <span class="brand-text">TT Esports Community</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button">
+        ☰
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="tournaments.html">Tournaments</a>
+        <a href="my-tournaments.html">My Tournaments</a>
+        <a href="results.html">Results</a>
+        <a href="notices.html">Notices</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="profile.html">My Profile</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="section dashboard-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-tag">PLAYER AREA</span>
+          <h1>Player Dashboard</h1>
+          <p class="section-subtitle">
+            Welcome to your personal TT Esports Community dashboard.
+          </p>
+        </div>
+
+        <!-- PLAYER WELCOME -->
+        <div class="dashboard-welcome">
+
+          <div class="dashboard-user-info">
+
+            <div class="dashboard-avatar" id="dashboardAvatar">
+              P
+            </div>
+
+            <div>
+              <h2 id="dashboardPlayerName">Player Name</h2>
+              <p id="dashboardPlayerEmail">player@example.com</p>
+              <span class="status-badge" id="dashboardAccountStatus">
+                Account Loading
+              </span>
+            </div>
+
+          </div>
+
+          <a href="profile.html" class="btn btn-outline">
+            Edit Profile
+          </a>
+
+        </div>
+
+        <!-- DASHBOARD STATS -->
+        <div class="dashboard-stats">
+
+          <div class="dashboard-stat-card">
+            <span class="dashboard-stat-icon">T</span>
+            <h3 id="dashboardTotalRegistrations">0</h3>
+            <p>Total Registrations</p>
+          </div>
+
+          <div class="dashboard-stat-card">
+            <span class="dashboard-stat-icon">A</span>
+            <h3 id="dashboardApprovedRegistrations">0</h3>
+            <p>Approved</p>
+          </div>
+
+          <div class="dashboard-stat-card">
+            <span class="dashboard-stat-icon">P</span>
+            <h3 id="dashboardPendingRegistrations">0</h3>
+            <p>Pending</p>
+          </div>
+
+          <div class="dashboard-stat-card">
+            <span class="dashboard-stat-icon">R</span>
+            <h3 id="dashboardRejectedRegistrations">0</h3>
+            <p>Rejected</p>
+          </div>
+
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="dashboard-content-section">
+
+          <div class="section-heading">
+            <h2>Quick Actions</h2>
+            <p class="section-subtitle">
+              Access your important player features.
+            </p>
+          </div>
+
+          <div class="dashboard-action-grid">
+
+            <a href="free-tournaments.html" class="dashboard-action-card">
+              <span class="dashboard-action-icon">F</span>
+              <h3>Free Tournaments</h3>
+              <p>Explore available free tournaments.</p>
+              <span class="dashboard-action-link">Explore →</span>
+            </a>
+
+            <a href="paid-tournaments.html" class="dashboard-action-card">
+              <span class="dashboard-action-icon">P</span>
+              <h3>Paid Tournaments</h3>
+              <p>View tournament information and requirements.</p>
+              <span class="dashboard-action-link">Explore →</span>
+            </a>
+
+            <a href="my-tournaments.html" class="dashboard-action-card">
+              <span class="dashboard-action-icon">M</span>
+              <h3>My Tournaments</h3>
+              <p>Check your registration status.</p>
+              <span class="dashboard-action-link">View →</span>
+            </a>
+
+            <a href="results.html" class="dashboard-action-card">
+              <span class="dashboard-action-icon">R</span>
+              <h3>Tournament Results</h3>
+              <p>See published tournament results.</p>
+              <span class="dashboard-action-link">View Results →</span>
+            </a>
+
+          </div>
+
+        </div>
+
+        <!-- RECENT REGISTRATIONS -->
+        <div class="dashboard-content-section">
+
+          <div class="section-heading">
+            <h2>Recent Registrations</h2>
+            <p class="section-subtitle">
+              Your latest tournament registration activities.
+            </p>
+          </div>
+
+          <div class="dashboard-table-wrapper">
+
+            <table class="dashboard-table">
+
+              <thead>
+                <tr>
+                  <th>Tournament</th>
+                  <th>Type</th>
+                  <th>Registration Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="dashboardRecentRegistrations">
+
+                <tr>
+                  <td colspan="5" class="empty-state">
+                    Your registrations will appear here.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="dashboard-view-all">
+            <a href="my-tournaments.html" class="btn btn-outline">
+              View All Registrations
+            </a>
+          </div>
+
+        </div>
+
+        <!-- ACCOUNT NOTICE -->
+        <div class="dashboard-notice">
+
+          <h3>Account Information</h3>
+
+          <p>
+            Keep your player profile information accurate.
+            Registration approval and tournament updates
+            will be displayed in your account.
+          </p>
+
+          <a href="profile.html">
+            Manage Your Profile →
+          </a>
+
+        </div>
+
+        <!-- LOGOUT -->
+        <div class="dashboard-logout">
+          <button
+            type="button"
+            class="btn btn-outline"
+            id="playerLogoutBtn"
+          >
+            Logout
+          </button>
+
+          <p id="dashboardStatus" aria-live="polite">
+            Dashboard data will load after Firebase integration.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+
+      <p>
+        © 2026 TT Esports Community. All Rights Reserved.
+      </p>
+
+      <p>
+        Play Together • Grow Together
+      </p>
+
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    if (menuToggle && navMenu) {
+      menuToggle.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+      });
+    }
+  </script>
+
+</body>
+</html>
