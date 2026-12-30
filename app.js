@@ -1,11 +1,19 @@
 // ========================================
 // TT ESPORTS COMMUNITY
 // File: app.js
-// Version: 1.1
+// Version: 1.2
 // Firebase SDK: 13.5.1
 // ========================================
 
-import { db } from "./firebase.js";
+import {
+  db,
+  auth,
+  googleProvider
+} from "./firebase.js";
+
+import {
+  signInWithPopup
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
   collection,
@@ -44,7 +52,9 @@ function formatDate(value) {
     ? value.toDate()
     : new Date(value);
 
-  if (Number.isNaN(date.getTime())) return "Date not available";
+  if (Number.isNaN(date.getTime())) {
+    return "Date not available";
+  }
 
   return date.toLocaleDateString("en-GB", {
     day: "2-digit",
@@ -56,6 +66,127 @@ function formatDate(value) {
 function showStatus(id, message) {
   const element = $(id);
   if (element) element.textContent = message;
+}
+
+// ========================================
+// GOOGLE AUTHENTICATION
+// ========================================
+
+function getPostLoginDestination() {
+  const params = new URLSearchParams(window.location.search);
+  const requestedPage = params.get("next");
+
+  // Only allow a simple local HTML filename.
+  if (
+    requestedPage &&
+    /^[a-z0-9-]+\.html$/i.test(requestedPage)
+  ) {
+    return requestedPage;
+  }
+
+  return "index.html";
+}
+
+function getAuthErrorMessage(error) {
+  const errorCode = error?.code || "";
+
+  const messages = {
+    "auth/popup-closed-by-user":
+      "Google sign-in window was closed. Please try again.",
+
+    "auth/popup-blocked":
+      "Your browser blocked the Google popup. Allow pop-ups and try again.",
+
+    "auth/unauthorized-domain":
+      "This website domain is not authorized in Firebase. Add your website domain in Firebase Authentication settings.",
+
+    "auth/network-request-failed":
+      "Network connection failed. Check your internet and try again.",
+
+    "auth/cancelled-popup-request":
+      "Another sign-in window is already open. Please try again.",
+
+    "auth/operation-not-allowed":
+      "Google Sign-In is not enabled in Firebase Authentication.",
+
+    "auth/too-many-requests":
+      "Too many attempts. Please wait a while and try again."
+  };
+
+  return messages[errorCode] ||
+    error?.message ||
+    "Google sign-in failed. Please try again.";
+}
+
+function setupGoogleAuthentication() {
+  const authButtons = [
+    {
+      buttonId: "googleLoginBtn",
+      statusId: "loginStatus",
+      loadingText: "Connecting to Google..."
+    },
+    {
+      buttonId: "googleSignupBtn",
+      statusId: "signupStatus",
+      loadingText: "Creating your account..."
+    }
+  ];
+
+  authButtons.forEach((config) => {
+    const button = $(config.buttonId);
+
+    if (!button) return;
+
+    // Prevent duplicate event listeners.
+    if (button.dataset.authListenerAdded === "true") {
+      return;
+    }
+
+    button.dataset.authListenerAdded = "true";
+
+    const originalHTML = button.innerHTML;
+
+    button.addEventListener("click", async () => {
+      if (button.disabled) return;
+
+      button.disabled = true;
+      showStatus(config.statusId, config.loadingText);
+
+      try {
+        const result = await signInWithPopup(
+          auth,
+          googleProvider
+        );
+
+        const user = result.user;
+
+        console.log("Google authentication successful:", {
+          uid: user.uid,
+          email: user.email
+        });
+
+        showStatus(
+          config.statusId,
+          "Google sign-in successful. Redirecting..."
+        );
+
+        const destination = getPostLoginDestination();
+
+        window.location.replace(destination);
+
+      } catch (error) {
+        console.error("Google authentication error:", error);
+
+        showStatus(
+          config.statusId,
+          getAuthErrorMessage(error)
+        );
+
+        button.disabled = false;
+        button.innerHTML = originalHTML;
+      }
+    });
+  });
 }
 
 // ========================================
@@ -104,6 +235,7 @@ async function getCollectionData(collectionName) {
       id: item.id,
       ...item.data()
     }));
+
   } catch (error) {
     console.error(
       `Error loading ${collectionName}:`,
@@ -120,7 +252,9 @@ async function getCollectionData(collectionName) {
 
 function tournamentCard(tournament) {
   const title = escapeHTML(
-    tournament.title || tournament.name || "Untitled Tournament"
+    tournament.title ||
+    tournament.name ||
+    "Untitled Tournament"
   );
 
   const type = escapeHTML(
@@ -145,6 +279,7 @@ function tournamentCard(tournament) {
   return `
     <article class="tournament-card">
       <div class="tournament-card-content">
+
         <span class="tournament-type">${type}</span>
 
         <h3>${title}</h3>
@@ -167,6 +302,7 @@ function tournamentCard(tournament) {
         >
           View Details
         </a>
+
       </div>
     </article>
   `;
@@ -179,12 +315,16 @@ function tournamentCard(tournament) {
 function noticeCard(notice) {
   return `
     <article class="notice-card">
+
       <div class="notice-card-content">
+
         <span class="notice-category">
           ${escapeHTML(notice.category || "General")}
         </span>
 
-        <h3>${escapeHTML(notice.title || "Notice")}</h3>
+        <h3>
+          ${escapeHTML(notice.title || "Notice")}
+        </h3>
 
         <p>
           ${escapeHTML(
@@ -195,9 +335,13 @@ function noticeCard(notice) {
         </p>
 
         <small>
-          ${escapeHTML(formatDate(notice.date || notice.createdAt))}
+          ${escapeHTML(
+            formatDate(notice.date || notice.createdAt)
+          )}
         </small>
+
       </div>
+
     </article>
   `;
 }
@@ -209,21 +353,37 @@ function noticeCard(notice) {
 function resultCard(result) {
   return `
     <article class="result-card">
-      <h3>${escapeHTML(result.title || result.tournamentName || "Tournament Result")}</h3>
+
+      <h3>
+        ${escapeHTML(
+          result.title ||
+          result.tournamentName ||
+          "Tournament Result"
+        )}
+      </h3>
 
       <p>
         <strong>Champion:</strong>
-        ${escapeHTML(result.championSquad || result.champion || "Not announced")}
+        ${escapeHTML(
+          result.championSquad ||
+          result.champion ||
+          "Not announced"
+        )}
       </p>
 
       <p>
         <strong>Runner-up:</strong>
-        ${escapeHTML(result.runnerUpSquad || result.runnerUp || "Not announced")}
+        ${escapeHTML(
+          result.runnerUpSquad ||
+          result.runnerUp ||
+          "Not announced"
+        )}
       </p>
 
       <p>
         ${escapeHTML(result.description || "")}
       </p>
+
     </article>
   `;
 }
@@ -326,6 +486,7 @@ async function loadHomePage() {
 
   setText("totalTournaments", tournaments.length);
   setText("totalRegistrations", registrations.length);
+
   setText(
     "completedTournaments",
     tournaments.filter(
@@ -333,6 +494,7 @@ async function loadHomePage() {
         String(item.status || "").toLowerCase() === "completed"
     ).length
   );
+
   setText("totalResults", publishedResults.length);
 }
 
@@ -344,6 +506,7 @@ let allTournaments = [];
 
 function renderTournamentList(list, containerId) {
   const container = $(containerId);
+
   if (!container) return;
 
   container.innerHTML =
@@ -395,6 +558,7 @@ function filterTournaments() {
   renderTournamentList(filtered, "allTournamentList");
 
   setText("allTournamentCount", allTournaments.length);
+
   setText(
     "freeTournamentCount",
     allTournaments.filter(
@@ -402,6 +566,7 @@ function filterTournaments() {
         String(item.type || "").toLowerCase() === "free"
     ).length
   );
+
   setText(
     "paidTournamentCount",
     allTournaments.filter(
@@ -541,23 +706,49 @@ async function loadTournamentDetails() {
     };
 
     container.innerHTML = `
-      <h2>${escapeHTML(tournament.title || tournament.name || "Tournament")}</h2>
+      <h2>
+        ${escapeHTML(
+          tournament.title ||
+          tournament.name ||
+          "Tournament"
+        )}
+      </h2>
 
-      <p><strong>Type:</strong> ${escapeHTML(tournament.type || "N/A")}</p>
+      <p>
+        <strong>Type:</strong>
+        ${escapeHTML(tournament.type || "N/A")}
+      </p>
 
-      <p><strong>Status:</strong> ${escapeHTML(tournament.status || "N/A")}</p>
+      <p>
+        <strong>Status:</strong>
+        ${escapeHTML(tournament.status || "N/A")}
+      </p>
 
-      <p><strong>Date:</strong> ${escapeHTML(formatDate(tournament.date || tournament.startDate))}</p>
+      <p>
+        <strong>Date:</strong>
+        ${escapeHTML(
+          formatDate(tournament.date || tournament.startDate)
+        )}
+      </p>
 
-      <p><strong>Entry Fee:</strong> ${Number(tournament.entryFee || 0) > 0
-        ? `৳${Number(tournament.entryFee)}`
-        : "Free"}</p>
+      <p>
+        <strong>Entry Fee:</strong>
+        ${
+          Number(tournament.entryFee || 0) > 0
+            ? `৳${Number(tournament.entryFee)}`
+            : "Free"
+        }
+      </p>
 
-      <p>${escapeHTML(tournament.description || "")}</p>
+      <p>
+        ${escapeHTML(tournament.description || "")}
+      </p>
     `;
+
   } catch (error) {
     console.error(error);
-    container.textContent = "Unable to load tournament details.";
+    container.textContent =
+      "Unable to load tournament details.";
   }
 }
 
@@ -610,6 +801,9 @@ async function loadResultsPage() {
 async function initializeAppPages() {
   setupNavigation();
 
+  // Login and Signup buttons
+  setupGoogleAuthentication();
+
   try {
     await Promise.all([
       loadHomePage(),
@@ -619,6 +813,7 @@ async function initializeAppPages() {
       loadNoticesPage(),
       loadResultsPage()
     ]);
+
   } catch (error) {
     console.error(
       "Application initialization error:",
