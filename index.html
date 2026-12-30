@@ -4,13 +4,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080D18">
+
+  <meta name="theme-color" content="#160D08">
 
   <title>TT Esports Community | Free Fire Tournaments</title>
 
-  <meta name="description" content="TT Esports Community - Free Fire gaming tournaments, competitions and results.">
+  <meta
+    name="description"
+    content="TT Esports Community - Free Fire gaming tournaments, competitions and results."
+  >
 
-  <link rel="icon" href="assets/tt-logo.jpg">
+  <link rel="icon" type="image/webp" href="assets/tt-logo.webp">
+
   <link rel="stylesheet" href="style.css">
 
 </head>
@@ -28,7 +33,7 @@
       <a href="index.html" class="brand">
 
         <img
-          src="assets/tt-logo.jpg"
+          src="assets/tt-logo.webp"
           alt="TT Esports Community Logo"
           class="brand-logo"
         >
@@ -44,6 +49,9 @@
         class="menu-toggle"
         id="menuToggle"
         aria-label="Toggle Navigation"
+        aria-expanded="false"
+        aria-controls="navMenu"
+        type="button"
       >
         ☰
       </button>
@@ -68,6 +76,10 @@
           Login / Sign Up
         </a>
 
+        <a href="admin.html" class="admin-btn">
+          Admin Panel
+        </a>
+
       </nav>
 
     </div>
@@ -86,6 +98,15 @@
       <div class="hero-overlay"></div>
 
       <div class="container hero-content">
+
+        <div class="hero-brand-logo">
+
+          <img
+            src="assets/tt-logo.webp"
+            alt="TT Esports Community"
+          >
+
+        </div>
 
         <span class="hero-tag">
           OFFICIAL FREE FIRE TOURNAMENT PLATFORM
@@ -391,8 +412,8 @@
         <div class="about-logo">
 
           <img
-            src="assets/tt-logo.jpg"
-            alt="TT Esports Logo"
+            src="assets/tt-logo.webp"
+            alt="TT Esports Community Logo"
           >
 
         </div>
@@ -438,6 +459,12 @@
 
       <div class="footer-brand">
 
+        <img
+          src="assets/tt-logo.webp"
+          alt="TT Esports Community Logo"
+          class="footer-logo"
+        >
+
         <h2>TT ESPORTS COMMUNITY</h2>
 
         <p>
@@ -457,6 +484,10 @@
         <a href="notices.html">Notices</a>
 
         <a href="contact.html">Contact</a>
+
+        <a href="login.html">Login / Sign Up</a>
+
+        <a href="admin.html">Admin Panel</a>
 
       </div>
 
@@ -480,6 +511,7 @@
   ========================== -->
 
   <script type="module" src="firebase.js"></script>
+
   <script type="module" src="app.js"></script>
 
 </body>
