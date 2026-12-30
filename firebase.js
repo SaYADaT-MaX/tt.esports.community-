@@ -1,52 +1,94 @@
 // ========================================
 // TT ESPORTS COMMUNITY
 // File: firebase.js
+// Firebase SDK: 13.5.1
 // ========================================
 
-import { initializeApp } from
-  "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+// Firebase App
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
+// Firebase Authentication
 import {
   getAuth,
   GoogleAuthProvider
-} from
-  "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
+// Firebase Firestore
 import {
   getFirestore
-} from
-  "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-// Firebase Configuration
+// Firebase Analytics
+import {
+  getAnalytics,
+  isSupported
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+
+// ========================================
+// FIREBASE CONFIGURATION
+// ========================================
+
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyD1YxHuXw_GpkMc0Gxu8n_mco1MA9LhjwE",
+  authDomain: "tt-esports-community.firebaseapp.com",
+  projectId: "tt-esports-community",
+  storageBucket: "tt-esports-community.firebasestorage.app",
+  messagingSenderId: "450312611069",
+  appId: "1:450312611069:web:f74d8054703e4790b74a94",
+  measurementId: "G-FKP47KYNNG"
 };
 
-// Initialize Firebase
+// ========================================
+// INITIALIZE FIREBASE
+// ========================================
+
 const app = initializeApp(firebaseConfig);
 
-// Initialize Authentication
+// ========================================
+// AUTHENTICATION
+// ========================================
+
 const auth = getAuth(app);
 
-// Google Login Provider
+// Google Provider
 const googleProvider = new GoogleAuthProvider();
 
 googleProvider.setCustomParameters({
   prompt: "select_account"
 });
 
-// Initialize Firestore
+// ========================================
+// FIRESTORE DATABASE
+// ========================================
+
 const db = getFirestore(app);
 
-// Export Firebase Services
+// ========================================
+// GOOGLE ANALYTICS
+// ========================================
+
+let analytics = null;
+
+isSupported()
+  .then((supported) => {
+    if (supported) {
+      analytics = getAnalytics(app);
+    }
+  })
+  .catch((error) => {
+    console.warn("Analytics unavailable:", error);
+  });
+
+// ========================================
+// EXPORT FIREBASE SERVICES
+// ========================================
+
 export {
   app,
   auth,
   db,
-  googleProvider
+  googleProvider,
+  analytics
 };
